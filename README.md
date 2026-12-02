@@ -83,7 +83,7 @@ dev-manager-macos/
 │   ├── assets-clean.sh      # AssetsV2/iWork templates, iCloud cache, Spotlight rebuild
 │   ├── browser-clean.sh     # Chrome, Safari, Firefox, Brave, Arc, Edge caches
 │   ├── ide-clean.sh         # JetBrains IDEs, VS Code, Zed Editor caches
-│   └── apps-clean.sh        # Slack, Discord, Spotify caches
+│   └── apps-clean.sh        # Slack, Discord, caches
 └── README.md
 ```
 
@@ -130,7 +130,7 @@ A full setup aborts early if `check_prerequisites` fails (missing Xcode Command 
 15) Clean CrossOver cache
 16) Clean browser caches
 17) Clean IDE caches (JetBrains, VSCode, Zed Editor)
-18) Clean app caches (Slack, Discord, Spotify...)
+18) Clean app caches (Slack, Discord...)
 19) View action log
 20) Restart macOS
  0) Exit
@@ -176,7 +176,7 @@ A full setup aborts early if `check_prerequisites` fails (missing Xcode Command 
 
 - **Browsers**: Chrome, Safari (cache only), Orion, Firefox, Brave, Arc, Edge
 - **IDEs**: JetBrains IDEs (IntelliJ, WebStorm, PyCharm, GoLand, CLion, DataGrip, RubyMine, Rider), VS Code, Zed Editor
-- **Apps**: Slack, Discord, Spotify (everything else is already covered by the generic `~/Library/Caches` sweep)
+- **Apps**: Slack, Discord (everything else is already covered by the generic `~/Library/Caches` sweep)
 
 ### Other
 

@@ -38,9 +38,7 @@ install_apps() {
     brew_cask_install "orbstack" "OrbStack (Docker engine)"
     brew_cask_install "omnidisksweeper" "OmniDiskSweeper"
     brew_cask_install "macs-fan-control" "Macs Fan Control"
-
-    # Audio
-    brew_cask_install "spotify" "Spotify"
+    brew_cask_install "the-unarchiver" "The Unarchiver"
 
     # Bottles
     brew_cask_install "crossover" "Crossover"

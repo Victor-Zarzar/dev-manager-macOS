@@ -31,7 +31,6 @@ install_apps() {
     brew_cask_install "nordvpn" "NordVPN"
     brew_cask_install "tunnelblick" "Tunnelblick"
     brew_cask_install "cloudflare-warp" "Cloudflare WARP"
-    brew_cask_install "bitwarden" "BitWarden"
 
     # Utilities
     brew_cask_install "localsend" "LocalSend"
@@ -42,4 +41,11 @@ install_apps() {
 
     # Bottles
     brew_cask_install "crossover" "Crossover"
+
+    # Music
+    brew_cask_install "spotify" "Spotify"
+
+    # Development
+    brew_cask_install "android-platform-tools" "Android Plataform Tools"
+
 }

@@ -42,4 +42,7 @@ install_apps() {
 
     # Bottles
     brew_cask_install "crossover" "Crossover"
+
+    # Music
+    brew_cask_install "spotify" "Spotify"
 }

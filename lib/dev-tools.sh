@@ -27,6 +27,7 @@ install_development_tools() {
     brew_install "mackup" "Mackup (app settings backup)"
     brew_install "ffmpeg" "FFmpeg"
     brew_install "adb-enhanced" "ADB Enhanced"
+    brew_install "gh" "GitHub CLI"
 
     # Bun's own official tap, per upstream install instructions
     if command_exists bun; then

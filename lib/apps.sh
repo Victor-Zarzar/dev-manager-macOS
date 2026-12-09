@@ -31,6 +31,7 @@ install_apps() {
     brew_cask_install "nordvpn" "NordVPN"
     brew_cask_install "tunnelblick" "Tunnelblick"
     brew_cask_install "cloudflare-warp" "Cloudflare WARP"
+    brew_cask_install "bitwarden" "BitWarden"
 
     # Utilities
     brew_cask_install "localsend" "LocalSend"

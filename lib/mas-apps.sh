@@ -18,7 +18,7 @@ MAS_APPS=(
     "571213070|DaVinci Resolve|heavy"
     "640199958|Developer"
     "682658836|GarageBand|heavy"
-    "1435127111|KeePassium"
+    "1099568401|Home Assistant"
     "899247664|TestFlight"
     "1450874784|Transporter"
     "1278508951|Trello"

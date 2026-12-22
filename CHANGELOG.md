@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.1.1](https://github.com/Victor-Zarzar/dev-manager-macOS/compare/v1.1.0...v1.1.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* mas apps. ([ad09c46](https://github.com/Victor-Zarzar/dev-manager-macOS/commit/ad09c4690f951f5e1e697426a0da2617a48c09b3))
+* mas apps. ([1054d2a](https://github.com/Victor-Zarzar/dev-manager-macOS/commit/1054d2a89b667d01cd13954aa1669efac6259235))
+
 ## [1.1.0](https://github.com/Victor-Zarzar/dev-manager-macOS/compare/v1.0.0...v1.1.0) (2026-12-05)
 
 

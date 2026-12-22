@@ -4,12 +4,15 @@
 # Mac App Store Applications (via mas)
 # ============================================
 #
-# Apps that only exist on the Mac App Store (or that you prefer to get from
-# there). Format: "APP_STORE_ID|Display name|heavy"
-#   - heavy = ask for confirmation first (multi-GB download); omit it otherwise.
+# Format: "APP_STORE_ID|Display name|type"
+#   - (empty) = installed by mas
+#   - heavy   = installed by mas, asks for confirmation first (multi-GB)
+#   - manual  = Mac app that mas fails to install: opens its App Store page
+#   - ios     = iPhone/iPad app (Apple Silicon only): mas can't list or
+#               install it, so opens its App Store page
 #
-# To add a new app: run `mas search <name>` (or `mas list` for apps you already
-# have) to find its ID and append a line below.
+# To add a new app: `mas search <name>`, or take the number after "id" in the
+# app's App Store URL, and append a line below.
 
 MAS_APPS=(
     "1168254295|AmorphousDiskMark"
@@ -19,19 +22,18 @@ MAS_APPS=(
     "640199958|Developer"
     "682658836|GarageBand|heavy"
     "1099568401|Home Assistant"
-    "899247664|TestFlight"
+    "899247664|TestFlight|manual"
     "1450874784|Transporter"
     "1278508951|Trello"
     "6745342698|uBlock Origin Lite"
     "310633997|WhatsApp"
     "497799835|Xcode|heavy"
     "1475387142|Tailscale"
+    "6741758667|Proton Authenticator|ios"
 )
 
 # Returns 0 if the app is already installed: either mas knows it, or an app
-# bundle with that name already sits in /Applications (installed by hand, or a
-# system-protected app mas can't touch - e.g. it fails writing the receipt with
-# "Operation not permitted").
+# bundle with that name already sits in /Applications.
 mas_is_installed() {
     local id="$1"
     local name="$2"
@@ -56,6 +58,45 @@ mas_install() {
     fi
 }
 
+# Apps that must be installed by hand in the App Store ("manual" and "ios")
+store_install() {
+    local id="$1"
+    local name="$2"
+    local type="$3"
+    local app="/Applications/$name.app"
+
+    if [ "$type" = "ios" ]; then
+        if [ "$(uname -m)" != "arm64" ]; then
+            print_warning "$name requires an Apple Silicon Mac. Skipped."
+            return 0
+        fi
+        # iOS apps have no Contents/_MASReceipt, so only check the bundle
+        if [ -d "$app" ]; then
+            print_info "$name already installed"
+            return 0
+        fi
+    else
+        # A failed mas install leaves the bundle behind without a receipt
+        if [ -f "$app/Contents/_MASReceipt/receipt" ]; then
+            print_info "$name already installed"
+            return 0
+        fi
+        [ -d "$app" ] && print_warning "$name is incomplete (no receipt). Delete it in Finder before reinstalling."
+    fi
+
+    print_info "Opening the App Store: click Get/Install for $name."
+    open "macappstore://apps.apple.com/app/id$id"
+    read -r -p "Press ENTER when the installation finishes..."
+
+    if [ -d "$app" ]; then
+        print_success "$name installed (App Store)"
+        log_action "$name installed (App Store)"
+    else
+        print_warning "$name not found in /Applications"
+        log_action "PENDING: $name (install from the App Store)"
+    fi
+}
+
 install_mas_apps() {
     print_section "Installing Mac App Store Applications"
 
@@ -67,16 +108,22 @@ install_mas_apps() {
 
     print_info "mas can't sign in for you - open the App Store app and log in with your Apple ID first."
 
-    local entry id name heavy
+    local entry id name type
     for entry in "${MAS_APPS[@]}"; do
-        IFS='|' read -r id name heavy <<< "$entry"
+        IFS='|' read -r id name type <<< "$entry"
 
-        if [ "$heavy" = "heavy" ] && ! mas_is_installed "$id" "$name"; then
-            if ! confirm "$name is a large download. Install it now?"; then
-                print_info "Skipped: $name"
+        case "$type" in
+            manual|ios)
+                store_install "$id" "$name" "$type"
                 continue
-            fi
-        fi
+                ;;
+            heavy)
+                if ! mas_is_installed "$id" "$name" && ! confirm "$name is a large download. Install it now?"; then
+                    print_info "Skipped: $name"
+                    continue
+                fi
+                ;;
+        esac
 
         mas_install "$id" "$name"
     done
